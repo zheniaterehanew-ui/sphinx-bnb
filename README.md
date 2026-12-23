@@ -7,6 +7,7 @@
 Built for **BNB Privacy Hackathon — Nym Track: Network Privacy for Wallets, Apps, and Agents**.
 
 - **Live Telemetry & Setup Dashboard (GitHub Pages):** [https://zheniaterehanew-ui.github.io/sphinx-bnb/](https://zheniaterehanew-ui.github.io/sphinx-bnb/)
+- **HD Demo Video (Direct Browser Player, Zero Login):** [https://zheniaterehanew-ui.github.io/sphinx-bnb/demo.html](https://zheniaterehanew-ui.github.io/sphinx-bnb/demo.html)
 - **Full Verified Routing Report (Live Nym IPR Proof + 4 BNB Chain Flows):** [ROUTING_REPORT.md](./ROUTING_REPORT.md)
 
 ---

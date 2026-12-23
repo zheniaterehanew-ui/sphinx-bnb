@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SphinxBNB — HD Demo Video (Nym 3-Hop Mixnet Privacy Shield for BNB Chain)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: radial-gradient(760px 360px at 80% 0%, rgba(20, 225, 180, 0.14), transparent 65%), #070b10;
+    color: #eef5ff; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+  }
+  .wrap { max-width: 1020px; width: 100%; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 22px; }
+  .links { display: flex; gap: 9px; flex-wrap: wrap; }
+  a.btn {
+    padding: 8px 13px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 700;
+    color: #eef5ff; background: #111926; border: 1px solid #223247;
+  }
+  a.btn.primary { background: #14e1b4; color: #051215; border-color: transparent; }
+  .frame {
+    background: #0d131c; border: 1px solid #223247; border-radius: 14px; padding: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  video { width: 100%; display: block; border-radius: 9px; background: #000; }
+  p { color: #93a7c2; font-size: 13.5px; margin: 12px 2px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>SphinxBNB — Live Nym 3-Hop Mixnet Demo (BNB Privacy Hackathon)</h1>
+    <div class="links">
+      <a class="btn primary" href="./">Live Dashboard</a>
+      <a class="btn" href="./SphinxBNB_Demo.mp4" download>Download MP4 (954 KB)</a>
+      <a class="btn" href="https://github.com/zheniaterehanew-ui/sphinx-bnb" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </div>
+  <div class="frame">
+    <video controls autoplay muted playsinline preload="metadata" poster="./sphinxbnb_poster.png">
+      <source src="./SphinxBNB_Demo.mp4" type="video/mp4" />
+      Your browser does not support HTML5 video. <a href="./SphinxBNB_Demo.mp4">Download SphinxBNB_Demo.mp4</a>.
+    </video>
+  </div>
+  <p>Demonstrates live source IP masking (178.54.x.x → Nym Exit IPR 213.226.71.95), fail-closed StrictMixnetGuard clearnet leak blocking (0 bytes leaked), 4 real BNB Smart Chain Mainnet + opBNB + PancakeSwap V2 latency benchmarks, and drop-in MetaMask/Foundry/viem RPC proxy setup.</p>
+</div>
+</body>
+</html>

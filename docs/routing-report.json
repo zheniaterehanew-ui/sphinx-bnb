@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-23T13:49:37.349Z",
+  "sdk": "@nymproject/mix-fetch@3.1.2 + @nymproject/mix-tunnel@0.3.7",
+  "tunnelTransport": "3-hop Sphinx Mixnet via smolmix-wasm userspace smoltcp",
+  "ipProof": {
+    "echoService": "https://api.ipify.org?format=json",
+    "clearnetIpMasked": "178.54.x.x",
+    "clearnetIpSha256Prefix": "abd63fc1457856ba",
+    "clearnetLatencyMs": 272,
+    "mixnetExitIp": "213.226.71.95",
+    "mixnetIpSha256Prefix": "c8653e493ecdd677",
+    "mixnetLatencyMs": 6124,
+    "ipDivergenceVerified": true
+  },
+  "bypassGuardProof": {
+    "strictGuardArmed": true,
+    "attemptedClearnetUrl": "https://bsc-dataseed.bnbchain.org",
+    "bypassBlocked": true,
+    "errorClass": "MixnetBypassBlockedError",
+    "blockedAttemptsRecorded": 1,
+    "bytesLeaked": 0
+  },
+  "benchmarks": [
+    {
+      "flowId": "bsc_rpc_sync",
+      "flowName": "BSC Mainnet Chain Sync & Gas Oracle",
+      "network": "BSC Mainnet (56)",
+      "clearnetMs": 275,
+      "mixnetMs": 6585,
+      "overheadMs": 6310,
+      "verifiedOutput": "Block #141035559 · 0.0500 Gwei"
+    },
+    {
+      "flowId": "bsc_portfolio_batch",
+      "flowName": "Batched BNB + BEP-20 (USDT/WBNB) Portfolio",
+      "network": "BSC Mainnet (56)",
+      "clearnetMs": 83,
+      "mixnetMs": 1014,
+      "overheadMs": 931,
+      "verifiedOutput": "0.000916 BNB · 25.50 USDT · nonce 58893848"
+    },
+    {
+      "flowId": "pancake_v2_quote",
+      "flowName": "PancakeSwap V2 On-Chain Quote (1 BNB → USDT)",
+      "network": "BSC Mainnet (56)",
+      "clearnetMs": 56,
+      "mixnetMs": 2568,
+      "overheadMs": 2512,
+      "verifiedOutput": "1 BNB → 448.4806 USDT"
+    },
+    {
+      "flowId": "opbnb_l2_rpc",
+      "flowName": "opBNB L2 Chain Sync & Gas Oracle",
+      "network": "opBNB Mainnet (204)",
+      "clearnetMs": 582,
+      "mixnetMs": 7926,
+      "overheadMs": 7344,
+      "verifiedOutput": "Block #219667390 · 0.0010 Gwei"
+    }
+  ],
+  "flowInventory": [
+    {
+      "id": "bsc_rpc_sync",
+      "flow": "BNB Smart Chain Mainnet JSON-RPC (eth_chainId, eth_blockNumber, eth_gasPrice)",
+      "endpoint": "https://bsc-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "mechanism": "@nymproject/mix-fetch (3-hop Sphinx mixnet via smolmix-wasm)",
+      "rationale": "Hides wallet/agent IP from BSC RPC providers during chain sync and fee estimation."
+    },
+    {
+      "id": "bsc_portfolio_batch",
+      "flow": "Wallet BNB + BEP-20 Portfolio Read (eth_getBalance + USDT/USDC/WBNB eth_call)",
+      "endpoint": "https://bsc-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "mechanism": "viem HTTP batch transport backed by @nymproject/mix-fetch",
+      "rationale": "Prevents RPC correlation between a user's residential IP and their on-chain BNB/BEP-20 addresses."
+    },
+    {
+      "id": "pancake_v2_quote",
+      "flow": "On-Chain PancakeSwap V2 Swap Quote (getAmountsOut via eth_call)",
+      "endpoint": "https://bsc-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "mechanism": "@nymproject/mix-fetch",
+      "rationale": "Masks pre-trade intent and quote polling IP metadata from RPC & DEX infrastructure."
+    },
+    {
+      "id": "opbnb_l2_rpc",
+      "flow": "opBNB Mainnet L2 JSON-RPC (eth_chainId, eth_blockNumber, eth_gasPrice)",
+      "endpoint": "https://opbnb-mainnet-rpc.bnbchain.org",
+      "route": "mixnet",
+      "mechanism": "@nymproject/mix-fetch",
+      "rationale": "Extends network-layer privacy to BNB Chain's OP-Stack L2 (opBNB)."
+    },
+    {
+      "id": "local_rpc_proxy_upstream",
+      "flow": "Drop-In Local Privacy Proxy (127.0.0.1:8545 -> BNB/opBNB/Testnet RPC)",
+      "endpoint": "Configured BNB Chain RPC endpoint",
+      "route": "mixnet",
+      "mechanism": "@nymproject/mix-fetch with stripped Origin/Referer/X-Forwarded-For headers",
+      "rationale": "Protects MetaMask, Rabby, Foundry cast, Hardhat, and AI agents with zero clearnet fallback."
+    },
+    {
+      "id": "ip_echo_check",
+      "flow": "Exit IP Verification Echo (api.ipify.org)",
+      "endpoint": "https://api.ipify.org?format=json",
+      "route": "mixnet",
+      "mechanism": "@nymproject/mix-fetch (optional clearnet baseline ONLY when explicitly running verify-routing benchmark)",
+      "rationale": "Verifies source IP exits through a Nym Interactive Packet Relay (IPR) rather than the host ISP."
+    }
+  ],
+  "reportSha256": "e6a68ebaf2dcd38c033137f526e2990a4f26dd983d1da52750dc664579a64944"
+}
